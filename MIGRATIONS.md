@@ -1,11 +1,13 @@
 # Fattura Facile Enterprise — Database Migration & Versioning Guidelines
 
+> This guide documents the migration workflow of the legacy PHP backend. The current .NET API in `web-api` defines its schema with the Entity Framework Core model.
+
 ## 1. Migration Philosophy & Standards
 
 In an enterprise ERP platform running mission-critical operations for thousands of concurrent business tenants, database schema migrations must adhere to the highest standard of reliability, reproducibility, and safety. 
 
 ### Core Principles
-1. **Single Source of Truth**: PHP migration scripts located under `database/migrations` represent the canonical chronological evolution of the database.
+1. **Single Source of Truth**: The migration scripts of the legacy PHP backend, located under `database/migrations` represent the canonical chronological evolution of the database.
 2. **Deterministic & Idempotent**: Migrations must produce the exact same schema structure regardless of the target engine (PostgreSQL 16+ or SQLite 3.45+).
 3. **Reversibility (`up()` and `down()`)**: Every migration introducing changes must provide a mathematically and logically sound `down()` method capable of rolling back the alterations cleanly.
 4. **Zero-Downtime Deployment (Expand/Contract Pattern)**: Schema evolutions in live production environments must never lock active operational tables or break running web workers during phased rolling deployments.
@@ -144,7 +146,7 @@ php artisan migrate --pretend
 | **Dropping Foreign Keys** | Supported natively: `ALTER TABLE ... DROP CONSTRAINT` | Limited; requires table recreation or modern SQLite 3.35+ `ALTER TABLE DROP COLUMN` | Wrap schema drops in engine driver checks or write defensive rollback methods. |
 | **Concurrent Indexes** | Supported via `CREATE INDEX CONCURRENTLY` | Unsupported (SQLite is single-writer file lock) | Detect driver with `DB::getDriverName() === 'pgsql'`. |
 | **Partitioning** | Supported natively via declarative partition tables | Unsupported | Partition tables at the physical PostgreSQL tier; define base tables in Eloquent. |
-| **UUID Generation** | Native `uuid_generate_v7()` or application-provided | Handled uniformly by application layer (UUIDv7) | Always generate UUIDv7 strings within the PHP application service tier. |
+| **UUID Generation** | Native `uuid_generate_v7()` or application-provided | Handled uniformly by application layer (UUIDv7) | Always generate UUIDv7 strings within the application service tier. |
 
 ---
 
