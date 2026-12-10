@@ -132,7 +132,7 @@ To guarantee sub-100ms API response times across high-volume ERP query patterns,
 
 ```mermaid
 flowchart LR
-    API["Laravel Web API / Application Services"]
+    API["PHP Web API / Application Services"]
     
     subgraph DatabaseCluster["Database Cluster (PostgreSQL 16+)"]
         WRITER[("Primary DB (Writer Node)
