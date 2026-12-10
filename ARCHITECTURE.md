@@ -1,5 +1,7 @@
 # Fattura Facile Enterprise — Database Platform Architecture & Standards
 
+> The current API runs on .NET with Entity Framework Core. The Eloquent policies and PHP code samples below describe the legacy PHP backend this schema was extracted from.
+
 ## 1. Executive Summary & Design Vision
 
 The **Fattura Facile Database Platform** is an enterprise-grade relational persistence tier engineered to support mission-critical ERP operations across Italian and European SMEs and mid-market organizations. The system orchestrates invoicing, electronic interchange (SDI), fiscal accounting, treasury, inventory, procurement, customer relationship management (CRM), manufacturing (MRP), enterprise asset management (EAM), and subscription lifecycle billing.
@@ -32,7 +34,7 @@ flowchart TD
         FAIL["Fail Closed: Return 401/403 or Inject WHERE 1=0"]
     end
 
-    subgraph ORMLayer["Data Access Tier (Eloquent & DDL)"]
+    subgraph ORMLayer["Data Access Tier (EF Core & DDL)"]
         SCOPE["TenantScope: Injects WHERE tenant_id = :tenant_id"]
         MODEL["BelongsToTenant Trait"]
     end
@@ -132,7 +134,7 @@ To guarantee sub-100ms API response times across high-volume ERP query patterns,
 
 ```mermaid
 flowchart LR
-    API["Laravel Web API / Application Services"]
+    API[".NET Web API / Application Services"]
     
     subgraph DatabaseCluster["Database Cluster (PostgreSQL 16+)"]
         WRITER[("Primary DB (Writer Node)

@@ -4,7 +4,7 @@
 
 Reference documentation and a reference SQLite schema for the [FatturaFacile](https://github.com/FatturaFacile/FatturaFacile) ERP database: 416 tables in 17 domains, with multi-tenancy rules, key conventions, an ER diagram and field-level data dictionaries.
 
-> **This repository is documentation and a reference copy only.** It contains no application code and no migrations. The live schema is defined by the Laravel migrations in [`web-api`](https://github.com/FatturaFacile/web-api); this repository mirrors it, so if the two differ, `web-api` wins.
+> **This repository is documentation and a reference copy only.** It contains no application code and no migrations. It mirrors the schema of the legacy PHP backend migrations, and the Eloquent models and scopes described below belong to that backend. The current API in [`web-api`](https://github.com/FatturaFacile/web-api) is built with ASP.NET Core on .NET and defines its schema with the Entity Framework Core model, so if the two differ, `web-api` wins.
 
 ## Overview
 
