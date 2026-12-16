@@ -1,5 +1,7 @@
 # FatturaFacile Database
 
+> **Archived:** the schema is defined by the EF Core model in [`web-api`](https://github.com/FatturaFacile/web-api); see its [data model notes](https://github.com/FatturaFacile/web-api/blob/dev/docs/data-model.md). This repository is kept for reference only.
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 Reference documentation and a reference SQLite schema for the [FatturaFacile](https://github.com/FatturaFacile/FatturaFacile) ERP database: 416 tables in 17 domains, with multi-tenancy rules, key conventions, an ER diagram and field-level data dictionaries.
